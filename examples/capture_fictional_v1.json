@@ -1,0 +1,17 @@
+{
+ "schema_version":"0.4", "input_id":"fictional-bluebell-001", "revision":1, "fictional":true,
+ "title":"蓝铃试验站｜虚构采集闭环", "source":{"platform":"fictional-fixture","conversation_id":"fictional-conversation-001","url":null},
+ "category":"04 技术与项目", "priority":"P1", "projects":["fictional:bluebell"],"topics":["测试流程"],
+ "messages":[
+  {"id":"u1","role":"user","time":"2026-12-12T10:00:00+08:00","parents":[],"branch_id":"main","text":"【虚构测试】林岚又称小岚。\n蓝铃试验站标识暂定蓝色。\n这张图片是实验账单，不是短剧素材。金额 125.50 元。"},
+  {"id":"a1","role":"assistant","time":"2026-12-12T10:01:00+08:00","parents":["u1"],"branch_id":"main","image_refs":["image-1"],"text":"【虚构AI回复】账单文字为金额125.50元。\n另一张模糊流程图可能表示先检查再入库，这是AI分析，无法核实图中文字。"},
+  {"id":"u2","role":"user","time":null,"parents":["a1"],"branch_id":"alternative","text":"【虚构测试分支】先暂停，不确认实施。"},
+  {"id":"hidden1","role":"assistant","time":null,"parents":["u1"],"content_type":"thoughts","text":"FICTIONAL_HIDDEN_CONTENT_NOT_FOR_MEMORY"}
+ ],
+ "images":[
+  {"id":"image-1","message_id":"u1","content_hash":"fictional-image-hash-001","order":1,"policy":{"decision":"eligible","reviewed":true,"evidence":{"message_id":"u1","quote":"这张图片是实验账单，不是短剧素材。金额 125.50 元。"}},"transcription":"金额 125.50 元","uncertainties":["未提供日期"]},
+  {"id":"image-2","message_id":"u1","order":2,"policy":{"decision":"eligible","reviewed":true,"evidence":{"message_id":"u1","quote":"这张图片是实验账单，不是短剧素材。金额 125.50 元。"}},"ai_extraction":{"message_id":"a1","quote":"另一张模糊流程图可能表示先检查再入库，这是AI分析，无法核实图中文字。"},"uncertainties":["原图无法转写"]}
+ ],
+ "entities":[{"id":"fictional:person-lin","name":"林岚","aliases":[{"alias":"小岚","scope":"global","evidence":{"message_id":"u1","quote":"林岚又称小岚"}}]}],
+ "claims":[{"id":"fictional:color-v1","entity_id":"fictional:bluebell","predicate":"sign_color","value":"蓝色","kind":"confirmed_fact","user_confirmed":true,"context":"global","event_time":null,"evidence":{"message_id":"u1","quote":"蓝铃试验站标识暂定蓝色"}}]
+}

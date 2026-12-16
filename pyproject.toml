@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+[project]
+name = "personal-ai-memory-engine"
+version = "1.0.0"
+description = "Local-first memory archives with optional Notion publishing"
+requires-python = ">=3.9"
+dependencies = []
+readme = "README.md"
+license = {file = "LICENSE"}
+[project.scripts]
+pame = "memory_engine.public:main"
+[tool.setuptools]
+packages = ["memory_engine"]
+[tool.setuptools.package-data]
+memory_engine = ["*.json"]

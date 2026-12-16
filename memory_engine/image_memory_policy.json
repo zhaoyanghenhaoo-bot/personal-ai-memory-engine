@@ -1,0 +1,19 @@
+{
+  "policy_id": "exclude-short-drama-image-derivatives-v1",
+  "enabled": true,
+  "scope": "image_reference_context",
+  "exclude_short_drama_images": true,
+  "preserve_all_user_text": true,
+  "preserve_independent_methods_knowledge_workflows_decisions": true,
+  "mixed_use_hashes": "share_ocr_cache_but_export_only_eligible_reference_contexts",
+  "uncertain_contexts": "hold_for_review_do_not_infer",
+  "unlinked_images": "hold_for_review",
+  "excluded_derivatives": "remove_from_active_outputs_and_history_extraction_keep_machine_ledger_only",
+  "consumers_require_policy": ["ocr", "visual_analysis", "historical_reply_image_extraction", "markdown", "notion"],
+  "domain_regex": "短剧|漫剧|剧本|分镜|剧集|anishort|super[ _-]?hermes|seedance|拉片|影视制作|电影制作",
+  "strong_asset_regex": "人物三视图|角色三视图|人物资产|角色资产|场景资产|分镜图|镜头参考图|视频生成参考图|短剧制作软件|短剧剧本",
+  "weak_asset_regex": "三视图|角色设计|人物设计|场景设计|背景设计|服装参考|道具参考|风格参考|人物造型|资产图|镜头|视频生成",
+  "independent_regex": "我和她|我和他|我的照片|我本人|家人|家庭照片|女朋友|男朋友|前任|复合|恋爱|朋友圈|微信聊天|聊天截图|聊天记录|体检|病历|健康|账单|租房|个人记忆|长期记忆|Personal AI Memory",
+  "do_not_classify_from_person_presence": true,
+  "original_assets_read_only": true
+}

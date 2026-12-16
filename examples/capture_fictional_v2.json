@@ -1,0 +1,69 @@
+{
+  "schema_version": "0.4",
+  "input_id": "fictional-bluebell-001",
+  "revision": 2,
+  "fictional": true,
+  "title": "蓝铃试验站｜虚构采集闭环",
+  "source": {
+    "platform": "fictional-fixture",
+    "conversation_id": "fictional-conversation-001",
+    "url": null
+  },
+  "category": "04 技术与项目",
+  "priority": "P1",
+  "projects": [
+    "fictional:bluebell"
+  ],
+  "topics": [
+    "测试流程"
+  ],
+  "messages": [
+    {
+      "id": "u3",
+      "role": "user",
+      "time": "2026-12-12T11:00:00+08:00",
+      "parents": [
+        "a1"
+      ],
+      "branch_id": "main",
+      "quoted_ai_ids": [
+        "a1"
+      ],
+      "text": "【虚构测试纠错】不是蓝色，蓝铃试验站标识改为绿色。小岚即林岚。"
+    }
+  ],
+  "images": [],
+  "entities": [
+    {
+      "id": "fictional:person-lin",
+      "name": "林岚",
+      "aliases": [
+        {
+          "alias": "小岚",
+          "scope": "global",
+          "evidence": {
+            "message_id": "u3",
+            "quote": "小岚即林岚"
+          }
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "fictional:color-v2",
+      "entity_id": "fictional:bluebell",
+      "predicate": "sign_color",
+      "value": "绿色",
+      "kind": "correction",
+      "user_confirmed": true,
+      "supersedes": "fictional:color-v1",
+      "context": "global",
+      "event_time": null,
+      "evidence": {
+        "message_id": "u3",
+        "quote": "蓝铃试验站标识改为绿色"
+      }
+    }
+  ]
+}
