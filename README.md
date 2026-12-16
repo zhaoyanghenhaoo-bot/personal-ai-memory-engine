@@ -2,11 +2,82 @@
 
 **Your memory. Your data. Any AI.**
 
-[简体中文](README.zh-CN.md) · [Release notes](RELEASE.md) · [Contributing](CONTRIBUTING.md)
+### Bring your memory to the AI assistants you use.
 
-Keep a readable archive across assistants. A decision can change without erasing
-what you originally wrote. Trace a correction back to a message, inspect its
-branch, and publish selected records to a Notion workspace you control.
+[简体中文](README.zh-CN.md) · [Beginner setup](docs/getting-started.md) · [ChatGPT & Dot setup](docs/assistant-setup.md) · [Release notes](RELEASE.md)
+
+`macOS` · `Python 3.9+` · `Local-first` · `MIT License`
+
+Today you plan a project with ChatGPT. Tomorrow you continue the work in Codex. Next month you may use a different AI assistant.
+
+Why should you introduce yourself, rebuild context and explain old decisions every time you switch assistants?
+
+**PAME is a local-first personal memory engine for AI assistants.** Organize the conversations, knowledge, preferences, decisions and corrections worth keeping into a durable archive you control. Share relevant memory between authorized, capable assistants through supported workflows. Stay entirely local or connect your own Notion workspace so your knowledge can outlive any one chat interface.
+
+## What can you do with PAME?
+
+| Capability | Why it matters |
+| --- | --- |
+| Durable memory | Keep project progress, personal context, learning and important events. |
+| Cross-assistant workflows | Use a common memory system across ChatGPT, Dot, Codex and other supported routes. |
+| Traceable evidence | Follow a conclusion back to its topic, original wording, source IDs and available branches. |
+| Correctable facts | Update current claims without overwriting authorized source evidence or prior revisions. |
+| Fidelity tiers | Use P0/P1/P2 policies to distinguish critical topics, important details and lightweight summaries. |
+| Data ownership | Readable Markdown, SQLite and optional user-owned Notion; local use needs no AI subscription. |
+| Privacy control | No watcher on install. Choose what to import, which session to authorize and what to publish. |
+
+### Example use cases
+
+- **Long-running projects:** decide on a design with one assistant, retrieve relevant decisions and evidence with another, and preserve later changes as revisions.
+- **Learning and daily life:** keep long-term plans, stable preferences and confirmed facts, then retrieve relevant topics instead of loading every past chat.
+- **Changing assistants:** organize supported exported chat history into readable local records and let authorized assistants retrieve selected context when needed.
+
+These are use cases, not promises of automatic account-wide collection. Proactive retrieval and capture depend on consent, host tools and actual execution.
+
+## Platform support: engine vs. memory access
+
+**macOS is the supported local runtime for v1.0.0.** Cross-assistant memory access does not imply that the engine is portable to every operating system.
+
+| Platform | Local PAME engine | Notion memory via an authorized assistant |
+| --- | --- | --- |
+| macOS | Supported; primary tested platform | Depends on host connection and permissions |
+| Windows | Not supported yet | Possible with a capable host |
+| Linux | Some core modules may work; not validated | Same |
+| iPhone / iPad | No local engine | Same |
+| Android | No local engine | Same |
+| Web browser | No in-browser engine | Same |
+
+Local automation uses macOS `launchd`, `kqueue` and Keychain, and relies on POSIX `fcntl` locks. CI runs on macOS with Python 3.12. The package declares Python 3.9 as its minimum; new users should prefer Python 3.12. Windows, Linux and container deployment remain roadmap items.
+
+## System architecture: multiple assistants, one memory system
+
+```mermaid
+flowchart TD
+    A[ChatGPT / Dot] -->|Authorized host connection| B[Your Notion workspace]
+    C[Codex on macOS] -->|Pinned session journal| D[Local PAME engine]
+    E[Claude Code / other assistants] -->|Reviewed staging or explicit submission| D
+    A -->|Explicit structured submission fallback| D
+    D --> F[Markdown source archive]
+    D --> G[SQLite index and revisions]
+    D -->|Optional publishing| B
+    B --> H[Topic records / optional Memories]
+    B --> I[Memory Registry]
+    B --> J[Guide / Skill]
+    B -.->|Authorized memory retrieval| A
+```
+
+**Two capture routes:** engine-managed records live locally and may be published to the Registry; an authorized assistant may also write topic records directly into the user's Notion workspace from an accessible conversation. Direct Notion writes are not automatically mirrored back to the local store. When host tools are unavailable, use explicit structured submission. Keep one content master per event rather than independent duplicate archives.
+
+## Choose your starting path
+
+| I want to… | Start here |
+| --- | --- |
+| Try it without a cloud account | Install → `pame setup` → submit fictional examples |
+| Organize past chats | Offline history import; review before any publishing |
+| Give ChatGPT / Dot durable context | Configure your Notion → generate V4.0 instructions → grant host access and consent |
+| Archive a selected Codex session | Review exclusion policy → authorize a single journal → optionally start the worker |
+
+New to terminals and Python? Start with the [beginner setup and first check](docs/getting-started.md).
 
 ## How a record travels
 
@@ -27,11 +98,11 @@ revision and hash. A conflicting local or remote edit requires review.
 
 ## Quick start
 
-Use a fresh checkout and a virtual environment on macOS with Python 3.9+.
-The package uses the standard library at runtime. Building requires setuptools.
-From the checkout, run
+Use macOS and Python 3.9+ (3.12 recommended). Runtime dependencies are limited to the standard library; building requires setuptools. The repository must be accessible to your account until it is public. Run:
 
 ```sh
+git clone https://github.com/zhaoyanghenhaoo-bot/personal-ai-memory-engine.git
+cd personal-ai-memory-engine
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install .
@@ -43,7 +114,7 @@ pame status
 
 The two fixtures illustrate a correction. Submit v2 again to see an unchanged
 receipt. Fictional inputs stay outside the real Markdown archive. Setup creates
-a private store in `~/.pame` with no watcher or network calls. Set
+a private store in `~/.pame` with no watcher or network calls. Installation may need network access to fetch build dependencies. Set
 `PAME_HOME` to a new empty directory outside the checkout before setup to
 change it. Keep the same location in subsequent shells.
 
@@ -84,7 +155,7 @@ the fence with the exact body. See [input parser](memory_engine/capture_protocol
 
 ## Optional Notion and assistant setup
 
-Create your own internal integration with read, insert and update permissions.
+Follow the [beginner Notion setup](docs/getting-started.md#4-optional-connect-your-own-notion) to create your own internal integration with read, insert and update permissions.
 Connect it to a dedicated empty parent page. Obtain the workspace UUID and
 parent page UUID. In a private shell export PAME_NOTION_TOKEN using a secret
 manager or create a generic password in macOS Keychain Access with service
@@ -157,7 +228,7 @@ holds matching archive inputs. This does not redact raw journals, private
 staging or the separate history importer. Review files before importing.
 Image transcription and historical AI interpretation are distinct input
 fields. Unreviewed references are withheld. No bundled OCR, speech recorder,
-continuous voice capture or autonomous semantic model is included.
+continuous voice capture or autonomous semantic model is included. Assistant-assisted transcription and semantic analysis depend on the host. This source snapshot has domain-specific default image exclusions; review `memory_engine/image_memory_policy.json` and import behavior before relying on them.
 
 Secret detection is heuristic. Local files are unencrypted. Use disk encryption,
 restrict backups, and never commit the store. Publishing sends eligible content
@@ -168,9 +239,20 @@ uncertain append before retrying. **Why is a message missing?** Check the
 whitelist, journal schema and partial lines. Missing timestamps and branch
 relationships remain unknown.
 
-macOS is the primary tested platform. Linux is unverified and lacks this
-launchd workflow. Windows is unsupported because the worker uses POSIX locks.
-Roadmap: sandbox provisioning tests, English output labels, portable event
-backends and richer source-specific attachment support.
+## Roadmap
 
-MIT. See [license](LICENSE) and [provenance](NOTICE.md).
+| Proposed version | Direction |
+| --- | --- |
+| v1.0.0 | macOS first release; better docs, V4.0 assistant workflows and fresh Notion workspace validation |
+| v1.1.0 | Windows service, event, credential and locking adapters with platform tests |
+| v1.2.0 | Linux and Docker deployment, runtime and permission isolation |
+| v1.3.0 | A friendlier local management interface and diagnostics |
+| v2.0.0 | Multi-device sync, conflict handling and richer cross-platform automation |
+
+This is a proposed roadmap, not a delivery commitment. Priorities depend on tests and community feedback. More English output labels, attachment handling and user-controlled synchronization remain useful areas of work.
+
+## Contributing
+
+If PAME is useful to you, consider starring the project, opening an issue or contributing. Include the version, operating system, redacted errors and a minimal reproducible example. Never attach private archives, credentials or real workspace configurations. See [contributing](CONTRIBUTING.md).
+
+MIT; see the [license](LICENSE) and [provenance](NOTICE.md) for the scope of the grant. ChatGPT, Codex, Dot, Claude and Notion identify integration paths, not endorsement or official affiliation.

@@ -1,24 +1,26 @@
 # Connect ChatGPT and Dot to PAME V4.0
 
-[中文教程](assistant-setup.zh-CN.md)
+[中文教程](assistant-setup.zh-CN.md) · [Home](../README.md) · [Beginner install and Notion setup](getting-started.md)
 
 This is an assistant-level workflow, not an account-wide collector. It uses your own authorized Notion connection and pages, or explicit PAME submission. Installation alone cannot grant connector access or enable proactive capture.
 
 ## 1. Initialize the store
 
-Follow the README to install, then run `pame setup`. For an existing store, use the same `PAME_HOME` / `--root`. Run `pame templates` to regenerate bilingual files in `templates/v4/en` and `templates/v4/zh-CN` inside your private data directory. The eight generated Markdown files are a Guide, Skill, ChatGPT Instructions and Dot Instructions in each language. Copy generated files elsewhere in your private data directory before customizing; refresh replaces generated outputs only. Do not commit them after real IDs have been inserted. Original templates live in `memory_engine/template_assets/`.
+Follow the [beginner guide](getting-started.md) to install, then run `pame setup`. For an existing store, use the same `PAME_HOME` / `--root`. Run `pame templates` to regenerate bilingual files in `templates/v4/en` and `templates/v4/zh-CN` inside your private data directory. The eight generated Markdown files are a Guide, Skill, ChatGPT Instructions and Dot Instructions in each language. Copy generated files elsewhere in your private data directory before customizing; refresh replaces generated outputs only. Do not commit them after real IDs have been inserted. Original templates live in `memory_engine/template_assets/`.
 
 ## 2. Configure Notion and choose your routes
 
-Create your own dedicated parent page and integration. Follow the README's Notion setup instructions. `pame notion --workspace "$WORKSPACE_ID" --parent "$PARENT_ID"` creates the Registry and index/category navigation and refreshes templates with those links. A real new-workspace setup has not yet been validated in this release. Do not assume a successful local install proves cloud access.
+Follow the [Notion setup guide](getting-started.md#4-optional-connect-your-own-notion) to create your own dedicated parent page, internal integration and credentials. `pame notion --workspace "$WORKSPACE_ID" --parent "$PARENT_ID"` creates the Registry and index/category navigation and refreshes templates with those links. A real new-workspace setup has not yet been validated in this release. Do not assume a successful local install proves cloud access.
 
 For direct assistant writes, use a separate topic record under the authorized index or category page. Native Memories, if available and designated by you, can store concise facts; it is not created by PAME. For engine-managed records use structured submission and optional Registry publishing. Do not manually write engine-managed Registry rows or create a duplicate master. Direct Notion writes remain cloud-only unless explicitly transferred and verified; the engine does not automatically mirror arbitrary new topic pages.
 
 In your own workspace, make two ordinary pages named Agent Operating Guide and Personal Memory Skill. Paste the corresponding generated Guide and Skill Markdown into them. You may ask an authorized Notion-connected assistant to create them from the generated text, but verify the destination. A page is not automatically a registered Notion Skill; if your host supports actual skills, configure it separately or use the page as an instruction reference. Do not share your integration token with the assistant. Give the assistant only the necessary page access using its own supported connection.
 
-Copy the two page links and generate the bootstrap with real links:
+Copy the two page links, replace the placeholder values below, and generate the bootstrap with real links:
 
 ```sh
+GUIDE_PAGE_URL='paste your own Guide link'
+SKILL_PAGE_URL='paste your own Skill link'
 pame templates --guide-page "$GUIDE_PAGE_URL" --skill-page "$SKILL_PAGE_URL"
 ```
 

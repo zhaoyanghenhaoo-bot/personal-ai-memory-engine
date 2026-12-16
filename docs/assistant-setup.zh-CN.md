@@ -1,24 +1,26 @@
 # ChatGPT 与 Dot 接入 PAME V4.0
 
-[English](assistant-setup.md)
+[English](assistant-setup.md) · [项目首页](../README.zh-CN.md) · [零基础安装与 Notion 配置](getting-started.zh-CN.md)
 
 这是对话内主动记忆流程，不是全账号聊天采集器。通过自己授权的 Notion 连接和页面保存，或明确提交给 PAME。安装软件本身不能授予连接权限或启用助手的主动归档。
 
 ## 1. 初始化
 
-按 README 安装并运行 `pame setup`。已有数据目录时继续使用原来的 `PAME_HOME` / `--root`。运行 `pame templates` 可重新生成 `templates/v4/en` 和 `templates/v4/zh-CN` 下的双语文件：操作指南、记忆技能、ChatGPT 自定义指令、Dot 行为指令，共八份。生成文件保存在私人数据目录，刷新会替换生成稿；自行定制前另存私人副本。写入真实 ID 后不能提交 Git。通用模板源码在 `memory_engine/template_assets/`。
+按[零基础安装教程](getting-started.zh-CN.md)安装并运行 `pame setup`。已有数据目录时继续使用原来的 `PAME_HOME` / `--root`。运行 `pame templates` 可重新生成 `templates/v4/en` 和 `templates/v4/zh-CN` 下的双语文件：操作指南、记忆技能、ChatGPT 自定义指令、Dot 行为指令，共八份。生成文件保存在私人数据目录，刷新会替换生成稿；自行定制前另存私人副本。写入真实 ID 后不能提交 Git。通用模板源码在 `memory_engine/template_assets/`。
 
 ## 2. 配置 Notion 并选择归档路径
 
-在自己的工作区建立专用父页及集成，按 README 配置。`pame notion --workspace "$WORKSPACE_ID" --parent "$PARENT_ID"` 创建 Registry、记忆总索引、分类导航，并刷新带对应链接的模板。首版仍未在全新真实 Notion 工作区完成联网部署验证，本地安装成功不代表云端可用。
+按[Notion 配置教程](getting-started.zh-CN.md#4-可选连接自己的-notion)在自己的工作区建立专用父页、内部集成和凭证。`pame notion --workspace "$WORKSPACE_ID" --parent "$PARENT_ID"` 创建 Registry、记忆总索引、分类导航，并刷新带对应链接的模板。首版仍未在全新真实 Notion 工作区完成联网部署验证，本地安装成功不代表云端可用。
 
 助手直接写入时，在授权的索引/分类下使用独立专题记录；若存在用户指定且可访问的原生 Memories，可保存简明事实，PAME 不自动创建原生 Memories。引擎管理记录则通过结构化提交及可选 Registry 发布。不要手工修改引擎管理的 Registry 行或建立第二主记录。助手直接写入的云端内容在明确传递并核验前不会自动镜像到本地。
 
 在自己的 Notion 创建两个普通页面：Agent Operating Guide 和 Personal Memory Skill，分别粘贴生成的指南与技能正文。也可以让已授权的 Notion 助手按正文创建并核对目标。普通页面不等于已注册的原生 Skill；宿主支持 Skill 时可自行配置，其他情况按普通指令页面读取。不要把集成 Token 发给助手；使用宿主支持的独立 Notion 连接，仅授权所需页面。
 
-复制两个新页面链接，在终端生成带真实链接的启动指令：
+复制两个新页面链接，替换以下引号中的提示值，在终端生成带真实链接的启动指令：
 
 ```sh
+GUIDE_PAGE_URL='粘贴自己的操作指南链接'
+SKILL_PAGE_URL='粘贴自己的记忆技能链接'
 pame templates --guide-page "$GUIDE_PAGE_URL" --skill-page "$SKILL_PAGE_URL"
 ```
 
