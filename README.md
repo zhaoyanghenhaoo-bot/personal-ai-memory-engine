@@ -21,7 +21,7 @@ flowchart LR
 ```
 
 Read a short summary first, open its topic next, and follow the source ID when
-exact wording matters. The published Registry record is the content master.
+exact wording matters. For engine-managed records, the published Registry record is the content master.
 Local text remains evidence. A derived summary should cite its master ID,
 revision and hash. A conflicting local or remote edit requires review.
 
@@ -102,18 +102,18 @@ customizing. If a create receipt is uncertain, inspect the remote parent and
 the local navigation manifest before another attempt. Do not clear markers
 to force a retry. Fresh-workspace provisioning needs live sandbox validation.
 
-Open `templates/` in the store. Give the generated guide and skill to a
-Notion-connected assistant and paste ChatGPT Instructions into its custom
-instructions. Grant access only to the pages you choose. Ask the assistant
-to find a decision and cite its source. These are original V4.0 starter
-instructions. Installing PAME does not install a connector or modify an account.
+### Full V4.0 assistant workflow (ChatGPT and Dot)
+
+Setup and Notion configuration now generate eight bilingual V4.0 files in your private store's `templates/v4/`: Agent Operating Guide, Personal Memory Skill, ChatGPT Instructions and Dot Instructions. Follow the [assistant setup tutorial](docs/assistant-setup.md) to publish the two reference pages, generate instructions with your actual page links and optionally enable ongoing consent. `pame templates` refreshes the generated files without installing a connector, modifying assistant settings or starting a watcher. Existing stores can use the same command.
+
+With an authorized Notion-connected host, proactive capture can happen within an accessible conversation. This is separate from local background capture. Direct Notion topic records are cloud-only until separately imported and verified; native Memories is optional and not provisioned by PAME. An assistant without write tools can prepare explicit structured input. Voice and automatic invocation depend on the host; no guaranteed post-call trigger or universal transcript capture. Keep generated files private.
 
 ## Capture and management
 
 | Client | Available path | Boundary |
 | --- | --- | --- |
 | Codex on macOS | One pinned local JSONL journal, kqueue and optional login agent | Requires compatible local records and file permissions |
-| ChatGPT and Dot | Ask in the chat to prepare a selected record, then submit JSON or MCP output | Requires an authorized host or manual transfer |
+| ChatGPT and Dot | V4.0 proactive conversation-level workflow with authorized Notion tools; explicit JSON/MCP submission fallback | Host-dependent; no background capture or automatic local mirror of direct writes |
 | Claude Code | Pinned transcript adapter or explicit hook payload | Staging only, no hook installed |
 | Claude desktop and other clients | Explicit structured file | No account-wide history access |
 

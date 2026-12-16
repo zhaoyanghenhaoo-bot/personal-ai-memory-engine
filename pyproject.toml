@@ -14,4 +14,4 @@ pame = "memory_engine.public:main"
 [tool.setuptools]
 packages = ["memory_engine"]
 [tool.setuptools.package-data]
-memory_engine = ["*.json"]
+memory_engine = ["*.json", "template_assets/en/*.md", "template_assets/zh-CN/*.md"]
